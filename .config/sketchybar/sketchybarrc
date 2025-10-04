@@ -22,8 +22,8 @@ sketchybar --bar position=top height=35 blur_radius=30 color=0x00000000 show_in_
 default=(
   padding_left=5
   padding_right=5
-  icon.font="JetBrainsMono Nerd Font:Regular:12.0"
-  label.font="JetBrainsMono Nerd Font:Regular:12.0"
+  icon.font="JetbrainsMono Nerd Font:Regular:12.0"
+  label.font="JetbrainsMono Nerd Font:Regular:12.0"
   icon.color=0xff000000
   label.color=0xff000000
   icon.padding_left=4

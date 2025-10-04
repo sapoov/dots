@@ -29,5 +29,7 @@ export PATH="$PATH:/Library/Tex/texbin"
 
 export DYLD_FALLBACK_LIBRARY_PATH="$DYLD_FALLBACK_LIBRARY_PATH:/Users/sally/.local/libs"
 
+export EDITOR="nvim"
+
 eval "$(zoxide init zsh)"
 eval "$(direnv hook zsh)"

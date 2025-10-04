@@ -36,7 +36,6 @@ shift + alt - k : yabai -m window --swap north
 shift + alt - l : yabai -m window --swap east
 
 alt - return : open -a kitty
-alt - s : open -a Safari 
 alt - m : open -a Music
 alt - d : open -a DeaDBeeF
 alt - a : open -a Arc
