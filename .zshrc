@@ -19,7 +19,7 @@ command_not_found_handler() {
 alias cls=clear
 alias l="ls"
 alias la="ls -la"
-alias cd="z"
+# alias cd="z"
 
 export PATH="$PATH:/Users/sally/.local/bin"
 export PATH="$PATH:/Users/sally/.local/scripts"
@@ -31,5 +31,5 @@ export DYLD_FALLBACK_LIBRARY_PATH="$DYLD_FALLBACK_LIBRARY_PATH:/Users/sally/.loc
 
 export EDITOR="nvim"
 
-eval "$(zoxide init zsh)"
+# eval "$(zoxide init zsh)"
 eval "$(direnv hook zsh)"
