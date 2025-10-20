@@ -14,7 +14,7 @@ yabai -m config external_bar    "all:35:0"
 
 # focus follows mouse
 yabai -m config mouse_follows_focus          off
-yabai -m config focus_follows_mouse          autofocus
+yabai -m config focus_follows_mouse          off #autofocus
 
 # set mouse interaction modifier key (default: fn)
 yabai -m config mouse_modifier alt

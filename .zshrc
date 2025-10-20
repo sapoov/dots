@@ -33,3 +33,4 @@ export EDITOR="nvim"
 
 # eval "$(zoxide init zsh)"
 eval "$(direnv hook zsh)"
+export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
