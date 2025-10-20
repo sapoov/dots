@@ -1,0 +1,8 @@
+#!/bin/bash
+
+cd ~/.dots
+stow . --adopt
+git add .
+git commit -m "updating dotfiles $(date +'%Y-%m-%d %H:%M:%S')"
+git push
+

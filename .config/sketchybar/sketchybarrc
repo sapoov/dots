@@ -87,5 +87,12 @@ sketchybar --add item clock right \
            --set battery update_freq=120 script="$PLUGIN_DIR/battery.sh" \
            --subscribe battery system_woke power_source_change
 
+sketchybar --set '/.*/' icon.color=0xff000000
+
+sketchybar --add event theme_change AppleInterfaceThemeChangedNotification
+sketchybar --add item theme_listener right \
+           --set theme_listener script="$PLUGIN_DIR/set-theme.sh"
+sketchybar --subscribe theme_listener theme_change
+
 ##### Force all scripts to run the first time (never do this in a script) #####
 sketchybar --update
