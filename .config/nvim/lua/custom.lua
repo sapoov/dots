@@ -185,12 +185,31 @@ M.plugins = {
 
     alpha.setup(dashboard.opts)
   end,
-} }
+},
+  {
+    "rose-pine/neovim",
+    name = "rose-pine",
+    config = function()
+      vim.cmd("colorscheme rose-pine")
+    end
+  },
+  {
+    "f-person/auto-dark-mode.nvim",
+    config = {
+      update_interval = 1000,
+      set_dark_mode = function()
+        vim.cmd.colorscheme('gruvdark')
+      end,
+      set_light_mode = function()
+        vim.cmd.colorscheme('rose-pine')
+      end,
+    },
+  }
+}
 
 -- add extra configuration options here, like extra autocmds etc.
 -- feel free to create your own separate files and require them in here
 M.configs = function()
-  vim.cmd.colorscheme("gruvdark")
   require('lualine').setup {
     options = {
       -- Set the theme to gruvbox

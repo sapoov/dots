@@ -2,7 +2,7 @@
 
 mode=$(~/.local/scripts/get-theme)
 
-lm="icon.color=0xff000000 label.color=0xff000000"
+lm="icon.color=0xffaaaaff label.color=0xffaaaaff"
 dm="icon.color=0xffffffff label.color=0xffffffff"
 
 case $mode in

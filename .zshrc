@@ -17,9 +17,9 @@ command_not_found_handler() {
 }
 
 alias cls=clear
+alias ls = "eza"
 alias l="ls"
 alias la="ls -la"
-# alias cd="z"
 
 export PATH="$PATH:/Users/sally/.local/bin"
 export PATH="$PATH:/Users/sally/.local/scripts"
