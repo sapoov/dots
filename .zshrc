@@ -17,7 +17,7 @@ command_not_found_handler() {
 }
 
 alias cls=clear
-alias ls = "eza"
+alias ls="eza"
 alias l="ls"
 alias la="ls -la"
 

@@ -17,6 +17,7 @@ brew "sesh"
 brew "lazygit"
 brew "tpm"
 brew "eza"
+brew "gum"
 
 cask "arc"
 cask "burn"
