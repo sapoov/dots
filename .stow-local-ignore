@@ -1,4 +1,5 @@
 Justfile
+Brewfile
 install.sh
 
 RCS
