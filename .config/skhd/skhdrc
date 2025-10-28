@@ -1,6 +1,6 @@
 
 :: default
-:: timer @
+# :: timer @
 
 alt - b : yabai -m space --layout $(yabai -m query --spaces --space | jq -r 'if .type == "bsp" then "float" else "bsp" end')
 
@@ -42,11 +42,11 @@ shift + alt - l : yabai -m window --swap east
 alt - return : open -a kitty
 alt - m : open -a Music
 alt - d : open -a DeaDBeeF
-alt - a : open -a Arc
+alt - s : open -a Safari
 
-alt - t ; timer
-timer < escape ; default
-timer < 1 : sketchy_time 60 ; skhd -k 'escape'
-timer < 2 : sketchy_time 300 ; skhd -k 'escape'
-timer < 3 : sketchy_time 600 ; skhd -k 'escape'
-timer < 4 : sketchy_time 1800 ; skhd -k 'escape'
+# alt - t ; timer
+# timer < escape ; default
+# timer < 1 : sketchy_time 60 ; skhd -k 'escape'
+# timer < 2 : sketchy_time 300 ; skhd -k 'escape'
+# timer < 3 : sketchy_time 600 ; skhd -k 'escape'
+# timer < 4 : sketchy_time 1800 ; skhd -k 'escape'

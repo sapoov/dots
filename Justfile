@@ -7,19 +7,20 @@ install-xcode-command-line-tools:
 
 install-nix:
   @echo "Installing nix (determinate systems)"
+  curl -fsSL https://install.determinate.systems/nix | sh -s -- install --determinate
 
 uninstall-nix:
   @echo "Uninstalling nix (determinate systems)"
-	/nix/nix-installer uninstall
+  /nix/nix-installer uninstall
 
 install-homebrew:
   @echo "Installing homebrew..."
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-	PATH="/opt/homebrew/bin:$PATH" brew analytics off
+  PATH="/opt/homebrew/bin:$PATH" brew analytics off
 
 uninstall-homebrew:
   @echo "Uninstalling homebrew..."
-	NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/uninstall.sh)"
+  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/uninstall.sh)"
 
 install-homebrew-packages:
   @echo "Installing homebrew packages..."
@@ -32,8 +33,8 @@ stow-dotfiles:
 start-services:
   @echo "Starting skhd, yabai, sketchybar..."
   skhd --start-service
-	yabai --start-service
-	brew services start sketchybar
+  yabai --start-service
+  brew services start sketchybar
 
 reload-shell:
   @echo "Reloading shell"
