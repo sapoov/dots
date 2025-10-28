@@ -1,15 +1,15 @@
 
-# if [[ ! -v TMUX && $TERM_PROGRAM != "vscode" && $NO_TMUX != "yes" ]]; then
-#   # output_names=($(tmux list-sessions -F\#S))
-#   # exec tmux attach -t "${output_names[0]}"
-#   tmux has-session -t "main" 2>/dev/null
-#
-#   if [ $? != 0 ]; then
-#     # Set up your session
-#     tmux new -s "main"
-#   fi
-#   exec tmux attach -t "main"
-# fi
+if [[ ! -v TMUX && $TERM_PROGRAM != "vscode" && $NO_TMUX != "yes" ]]; then
+  # output_names=($(tmux list-sessions -F\#S))
+  # exec tmux attach -t "${output_names[0]}"
+  tmux has-session -t "main" 2>/dev/null
+
+  if [ $? != 0 ]; then
+    # Set up your session
+    tmux new -s "main"
+  fi
+  exec tmux attach -t "main"
+fi
 
 command_not_found_handler() {
     print -P "%F{13}i don't recognize $@ ?%f"
