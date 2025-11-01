@@ -15,10 +15,10 @@ local exist, custom = pcall(require, "custom")
 local custom_formatting_servers = exist and type(custom) == "table" and custom.formatting_servers or {}
 local formatting_servers = {
   jsonls = {},
-  dockerls = {},
+  -- dockerls = {},
   bashls = {},
-  gopls = {},
-  ruff_lsp = {},
+  -- gopls = {},
+  -- ruff_lsp = {},
   vimls = {},
   yamlls = {},
   lua_ls = {

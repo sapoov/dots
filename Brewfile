@@ -17,6 +17,7 @@ brew "lazygit"
 brew "tpm"
 brew "eza"
 brew "gum"
+brew "fd"
 
 cask "arc"
 cask "burn"

@@ -234,6 +234,14 @@ M.configs = function()
       lualine_z = { 'location' }
     }
   }
+  require('rose-pine').setup({
+    variant = "dawn",
+    styles = {
+      bold = true,
+      italic = true,
+      transparency = true,
+    },
+  })
 end
 
 -- add servers to be used for auto formatting here
