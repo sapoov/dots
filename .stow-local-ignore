@@ -1,6 +1,7 @@
 Justfile
 Brewfile
 install.sh
+.DS_Store
 
 RCS
 .+,v
