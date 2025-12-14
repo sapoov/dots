@@ -41,8 +41,7 @@ shift + alt - l : yabai -m window --swap east
 
 alt - return : open -a alacritty
 alt - m : open -a Music
-alt - d : open -a DeaDBeeF
-alt - a : open -a Arc
+alt - s : open -a Safari
 
 # alt - t ; timer
 # timer < escape ; default

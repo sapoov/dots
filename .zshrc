@@ -17,7 +17,6 @@ command_not_found_handler() {
 }
 
 alias cls=clear
-alias ls="eza"
 alias l="ls"
 alias la="ls -la"
 
@@ -27,10 +26,7 @@ export PATH="$PATH:/opt/homebrew/opt/llvm/bin"
 export PATH="$PATH:/opt/homebrew/bin"
 export PATH="$PATH:/Library/Tex/texbin"
 
-export DYLD_FALLBACK_LIBRARY_PATH="$DYLD_FALLBACK_LIBRARY_PATH:/Users/sally/.local/libs"
-
 export EDITOR="nvim"
 
-# eval "$(zoxide init zsh)"
-eval "$(direnv hook zsh)"
-export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
+
+export PATH=$PATH:/Users/sally/.spicetify
