@@ -40,7 +40,6 @@ shift + alt - k : yabai -m window --swap north
 shift + alt - l : yabai -m window --swap east
 
 alt - return : open -a alacritty
-alt - m : open -a Music
 alt - s : open -a Safari
 
 # alt - t ; timer
