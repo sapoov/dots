@@ -1,21 +1,11 @@
 
-command_not_found_handler() {
-    print -P "%F{13}i don't recognize $@ ?%f"
-    return 127
-}
-
 alias cls=clear
+alias cd=z
 alias l="ls"
 alias la="ls -la"
 
 export PATH="$PATH:/Users/sally/.local/bin"
-export PATH="$PATH:/Users/sally/.local/scripts"
-export PATH="$PATH:/opt/homebrew/opt/llvm/bin"
-export PATH="$PATH:/opt/homebrew/bin"
-export PATH="$PATH:/Library/Tex/texbin"
+export VK_LAYER_PATH=/opt/homebrew/opt/vulkan-validationlayers/share/vulkan/explicit_layer.d
 
-export EDITOR="nvim"
+eval "$(zoxide init zsh)"
 
-
-export PATH=$PATH:/Users/sally/.spicetify
-export PATH="/opt/homebrew/opt/swift/bin:$PATH"
