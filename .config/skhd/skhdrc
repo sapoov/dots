@@ -40,9 +40,10 @@ shift + alt - k : yabai -m window --swap north
 shift + alt - l : yabai -m window --swap east
 
 # alt - return : open -a Alacritty
-alt - return : open -a Terminal
-# alt - s : open -a Safari
-alt - a : open -a Arc
+alt - return : /Applications/Alacritty.app/Contents/MacOS/alacritty &
+# alt - return : open -a Terminal
+alt - s : open -a Safari
+# alt - a : open -a Arc
 
 # alt - t ; timer
 # timer < escape ; default
