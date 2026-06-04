@@ -2,6 +2,7 @@
 let mapleader = " "
 let maplocalleader = ","
 
+set clipboard+=unnamed
 
 call plug#begin()
 
@@ -24,6 +25,8 @@ Plug 'prabirshrestha/vim-lsp'
 Plug 'prabirshrestha/asyncomplete.vim'
 
 Plug 'prabirshrestha/asyncomplete-lsp.vim'
+
+Plug 'kaarmu/typst.vim'
 
 call plug#end()
 
@@ -125,7 +128,7 @@ function! HasPaste()
 endfunction
 
 set showtabline=0
-set laststatus=2
+set laststatus=1
 
 set statusline=\ %{HasPaste()}%F%m%r%h\ %w\ \ CWD:\ %r%{getcwd()}%h\ \ \ Line:\ %l\ \ Column:\ %c
 
@@ -146,9 +149,11 @@ let g:vimtex_compiler_latexmk = {
     \ 'out_dir' : 'build',
     \ }
 
+let g:typst_pdf_viewer = 'skim'
+
 set termguicolors
 
-colorscheme desert
+colorscheme habamax
 
 augroup transparent
     autocmd VimEnter,ColorScheme * TransparentEnable
@@ -192,7 +197,4 @@ augroup lsp_install
     " call s:on_lsp_buffer_enabled only for languages that has the server registered.
     autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
 augroup END
-
-set clipboard=unnamedplus
-
 
