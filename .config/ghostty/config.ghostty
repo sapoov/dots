@@ -1,0 +1,10 @@
+
+font-family = Liga SFMono Nerd Font
+
+macos-titlebar-style = native
+macos-icon = blueprint
+macos-icon-frame = beige
+
+background-opacity = 0.95
+background-blur = true
+
