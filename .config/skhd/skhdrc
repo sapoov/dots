@@ -34,15 +34,25 @@ alt - j : yabai -m window --focus south
 alt - k : yabai -m window --focus north
 alt - l : yabai -m window --focus east
 
+alt - n : yabai -m window --focus stack.next
+alt - p : yabai -m window --focus stack.prev
+
 shift + alt - h : yabai -m window --swap west
 shift + alt - j : yabai -m window --swap south
 shift + alt - k : yabai -m window --swap north
 shift + alt - l : yabai -m window --swap east
 
+ctrl + alt - h : yabai -m window west --stack $(yabai -m query --windows --window | jq -r '.id')
+ctrl + alt - j : yabai -m window south --stack $(yabai -m query --windows --window | jq -r '.id')
+ctrl + alt - k : yabai -m window north --stack $(yabai -m query --windows --window | jq -r '.id')
+ctrl + alt - l : yabai -m window east --stack $(yabai -m query --windows --window | jq -r '.id')
+
 alt - return : open -a Ghostty
+alt - m : open -a Music
 # alt - return : /Applications/Alacritty.app/Contents/MacOS/alacritty &
 # alt - return : open -a Terminal
 # alt - return : osascript -e 'tell app "Terminal" to do script ""'
+# alt - s : open -a Helium
 alt - s : open -a Safari
 # alt - a : open -a Arc
 

@@ -2,7 +2,8 @@
 yabai -m signal --add event=dock_did_restart action="sudo yabai --load-sa"
 sudo yabai --load-sa
 
-yabai -m config layout float
+yabai -m config layout bsp
+# float
 
 yabai -m config top_padding    12
 yabai -m config bottom_padding 12
@@ -29,3 +30,5 @@ yabai -m config mouse_action2 resize
 # yabai -m signal --add app='^Ghostty$' event=window_destroyed action='yabai -m space --focus next; sleep 0.01; yabai -m space --focus prev'
 # yabai -m signal --add app='^Finder$' event=window_created action='yabai -m space --focus next; sleep 0.01; yabai -m space --focus prev'
 # yabai -m signal --add app='^Finder$' event=window_destroyed action='yabai -m space --focus next; sleep 0.01; yabai -m space --focus prev'
+
+yabai -m signal --add event=system_woke action="sketchybar --reload"
