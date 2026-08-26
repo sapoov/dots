@@ -1,8 +1,11 @@
 
-font-family = Liga SFMono Nerd Font
+theme = dark:Rose Pine,light:Rose Pine Dawn
 
-macos-titlebar-style = native
-macos-icon = blueprint
+font-family = JetbrainsMono Nerd Font
+
+macos-titlebar-style = tabs
+macos-icon = custom
+macos-custom-icon = ~/.config/ghostty/ghostty.app@2x.png
 macos-icon-frame = beige
 
 background-opacity = 0.95

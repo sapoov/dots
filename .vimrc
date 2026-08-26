@@ -143,7 +143,7 @@ map <leader>nf :NERDTreeFind<cr>
 filetype plugin indent on
 
 let g:vimtex_quickfix_open_on_warning = 0
-let g:vimtex_view_method = 'skim'
+let g:vimtex_view_method = 'sioyek'
 let g:vimtex_compiler_method = 'latexmk'
 let g:vimtex_compiler_latexmk = {
     \ 'out_dir' : 'build',
@@ -152,8 +152,6 @@ let g:vimtex_compiler_latexmk = {
 let g:typst_pdf_viewer = 'skim'
 
 set termguicolors
-
-colorscheme habamax
 
 augroup transparent
     autocmd VimEnter,ColorScheme * TransparentEnable
