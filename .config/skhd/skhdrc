@@ -54,7 +54,8 @@ alt - m : open -a Music
 # alt - return : osascript -e 'tell app "Terminal" to do script ""'
 # alt - s : open -a Helium
 # alt - s : open -a Safari
-alt - a : open -a Arc
+# alt - a : open -a Arc
+alt - s : open -a Dia
 
 
 # alt - t ; timer
