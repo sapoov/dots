@@ -1,0 +1,215 @@
+#!/usr/bin/env bash
+#
+# transcode-audio — recursively convert FLAC -> ALAC and MP3 -> AAC in place,
+# preserving embedded cover art and metadata.
+#
+# Usage:
+#   transcode-audio [OPTIONS] [ROOT_DIR]
+#
+# Options:
+#   -d, --delete-originals   Delete the source file after a successful conversion
+#                             (default: keep originals alongside the new files)
+#   -f, --force               Overwrite output files that already exist
+#   -n, --dry-run             Show what would be done without doing it
+#   -j, --jobs N               Convert N files in parallel (default: 1)
+#   -h, --help                 Show this help text
+#
+# ROOT_DIR defaults to the current directory.
+#
+# Notes:
+#   - FLAC files are converted to Apple Lossless (ALAC) and saved with a
+#     ".alac" extension (an MP4/M4A container under the hood — ffmpeg has no
+#     dedicated ".alac" muxer, so the container is forced explicitly).
+#   - MP3 files are converted to AAC (256k) and saved with a ".acc" extension,
+#     per request (again an MP4/M4A container under the hood).
+#   - Cover art embedded as an attached picture stream is copied across
+#     untouched, along with all other metadata tags.
+#   - If your player is picky about file extensions vs. actual container
+#     format, rename the outputs to ".m4a" instead — everything else about
+#     this script still applies. See the bottom of this file for a one-liner.
+
+set -euo pipefail
+
+# ---------------------------------------------------------------------------
+# Defaults
+# ---------------------------------------------------------------------------
+DELETE_ORIGINALS=0
+FORCE=0
+DRY_RUN=0
+JOBS=1
+ROOT_DIR="."
+AAC_BITRATE="256k"
+
+# ---------------------------------------------------------------------------
+# Argument parsing
+# ---------------------------------------------------------------------------
+print_help() {
+    sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//'
+}
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -d|--delete-originals)
+            DELETE_ORIGINALS=1
+            shift
+            ;;
+        -f|--force)
+            FORCE=1
+            shift
+            ;;
+        -n|--dry-run)
+            DRY_RUN=1
+            shift
+            ;;
+        -j|--jobs)
+            JOBS="${2:?--jobs requires a number}"
+            shift 2
+            ;;
+        -h|--help)
+            print_help
+            exit 0
+            ;;
+        --)
+            shift
+            break
+            ;;
+        -*)
+            echo "Unknown option: $1" >&2
+            print_help
+            exit 1
+            ;;
+        *)
+            ROOT_DIR="$1"
+            shift
+            ;;
+    esac
+done
+
+if ! command -v ffmpeg >/dev/null 2>&1; then
+    echo "Error: ffmpeg is not installed or not on PATH." >&2
+    exit 1
+fi
+
+if [[ ! -d "$ROOT_DIR" ]]; then
+    echo "Error: '$ROOT_DIR' is not a directory." >&2
+    exit 1
+fi
+
+ROOT_DIR="$(cd "$ROOT_DIR" && pwd)"
+echo "Scanning: $ROOT_DIR"
+[[ $DRY_RUN -eq 1 ]] && echo "(dry run — no files will be changed)"
+echo
+
+# ---------------------------------------------------------------------------
+# Counters (kept in temp files so they survive xargs subshells when -j > 1)
+# ---------------------------------------------------------------------------
+STATE_DIR="$(mktemp -d)"
+trap 'rm -rf "$STATE_DIR"' EXIT
+echo 0 > "$STATE_DIR/converted"
+echo 0 > "$STATE_DIR/skipped"
+echo 0 > "$STATE_DIR/failed"
+
+bump() {
+    local file="$STATE_DIR/$1"
+    local val
+    val=$(<"$file")
+    echo $((val + 1)) > "$file"
+}
+
+# ---------------------------------------------------------------------------
+# Conversion of a single file
+# ---------------------------------------------------------------------------
+convert_one() {
+    local infile="$1"
+    local dir base ext outext codec extra outfile
+
+    dir="$(dirname "$infile")"
+    base="$(basename "$infile")"
+    ext="${base##*.}"
+    ext_lc="$(echo "$ext" | tr '[:upper:]' '[:lower:]')"
+    name="${base%.*}"
+
+    case "$ext_lc" in
+        flac)
+            outext="alac"
+            codec=(-c:a alac)
+            extra=()
+            ;;
+        mp3)
+            outext="acc"
+            codec=(-c:a aac -b:a "$AAC_BITRATE")
+            extra=()
+            ;;
+        *)
+            return 0
+            ;;
+    esac
+
+    outfile="$dir/$name.$outext"
+
+    if [[ -e "$outfile" && $FORCE -eq 0 ]]; then
+        echo "SKIP (exists): $infile"
+        bump skipped
+        return 0
+    fi
+
+    echo "Converting: $infile -> $outfile"
+
+    if [[ $DRY_RUN -eq 1 ]]; then
+        return 0
+    fi
+
+    local tmpfile
+    tmpfile="$(mktemp "${dir}/.transcode-XXXXXX.tmp")"
+
+    # -map 0:a maps the audio stream(s); -map 0:v? optionally maps an
+    # attached-picture video stream (cover art) if one exists.
+    # -f ipod forces an MP4/M4A container regardless of the output
+    # filename's extension, which is required for ALAC and keeps cover
+    # art embeddable for AAC too.
+    if ffmpeg -nostdin -y -loglevel error \
+        -i "$infile" \
+        -map 0:a -map 0:v? \
+        -map_metadata 0 \
+        -c:v copy \
+        "${codec[@]}" \
+        "${extra[@]}" \
+        -disposition:v attached_pic \
+        -f ipod \
+        "$tmpfile"
+    then
+        mv "$tmpfile" "$outfile"
+        bump converted
+        if [[ $DELETE_ORIGINALS -eq 1 ]]; then
+            rm -f "$infile"
+        fi
+    else
+        echo "FAILED: $infile" >&2
+        rm -f "$tmpfile"
+        bump failed
+    fi
+}
+
+export -f convert_one bump
+export STATE_DIR DELETE_ORIGINALS FORCE DRY_RUN AAC_BITRATE
+
+# ---------------------------------------------------------------------------
+# Find and process files
+# ---------------------------------------------------------------------------
+find "$ROOT_DIR" -type f \( -iname '*.flac' -o -iname '*.mp3' \) -print0 |
+    xargs -0 -P "$JOBS" -I{} bash -c 'convert_one "$@"' _ {}
+
+# ---------------------------------------------------------------------------
+# Summary
+# ---------------------------------------------------------------------------
+echo
+echo "Done."
+echo "  Converted: $(<"$STATE_DIR/converted")"
+echo "  Skipped:   $(<"$STATE_DIR/skipped")"
+echo "  Failed:    $(<"$STATE_DIR/failed")"
+
+# ---------------------------------------------------------------------------
+# To rename outputs to the more standard ".m4a" extension afterwards:
+#   find "$ROOT_DIR" -type f \( -iname '*.alac' -o -iname '*.acc' \) \
+#     -exec bash -c 'mv "$1" "${1%.*}.m4a"' _ {} \;
+# ---------------------------------------------------------------------------
