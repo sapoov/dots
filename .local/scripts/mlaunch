@@ -1,0 +1,3 @@
+#!/bin/bash
+
+ls /Applications | grep '\.app$' | sed 's/\.app$//' | mdmenu -p "Launch:" | xargs -I {} open -a "{}"

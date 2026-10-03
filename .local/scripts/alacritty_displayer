@@ -1,7 +1,0 @@
-#!/bin/sh
-
-contents=$1
-title=$2
-person=$3
-
-alacritty -t "$title" -o "window.dimensions.lines=25" -o "window.dimensions.columns=50" -e zsh -c "echo '$contents' | cowsay -f $person -n | more"

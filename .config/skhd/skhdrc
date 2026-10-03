@@ -47,6 +47,8 @@ ctrl + alt - j : yabai -m window south --stack $(yabai -m query --windows --wind
 ctrl + alt - k : yabai -m window north --stack $(yabai -m query --windows --window | jq -r '.id')
 ctrl + alt - l : yabai -m window east --stack $(yabai -m query --windows --window | jq -r '.id')
 
+alt - a : /Users/sally/.local/scripts/mlaunch
+
 alt - return : open -a Ghostty
 alt - m : open -a Music
 # alt - return : /Applications/Alacritty.app/Contents/MacOS/alacritty &
