@@ -2,14 +2,13 @@
 theme = dark:Rose Pine,light:Rose Pine Dawn
 
 font-family = JetbrainsMono Nerd Font
+font-size = 15
 
 macos-titlebar-style = tabs
 macos-icon = custom
 macos-custom-icon = ~/.config/ghostty/ghostty.app@2x.png
 macos-icon-frame = beige
 
-background-opacity = 0.95
-background-blur = true
-
-bell-features =
+background-opacity = 1.0
+background-blur = false
 

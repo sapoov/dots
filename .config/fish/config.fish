@@ -3,6 +3,17 @@ set -g fish_greeting ""
 fish_add_path /opt/homebrew/bin
 fish_add_path $HOME/.local/bin
 fish_add_path $HOME/.local/scripts
+fish_add_path /opt/homebrew/opt/openjdk@17/bin
+fish_add_path /opt/homebrew/opt/rustup/bin
+
+export ARES=$HOME/Development/Ares
+export PYTHONPATH=$ARES/src
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home
+fish_add_path $JAVA_HOME/bin
+
+alias cd="z"
+alias cls="clear"
+alias lg="lazygit"
 
 if status is-interactive
     zoxide init fish | source
@@ -36,4 +47,3 @@ function extract
         echo "'$argv[1]' is not a valid file"
     end
 end
-
