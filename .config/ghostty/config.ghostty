@@ -1,14 +1,20 @@
 
-theme = dark:Rose Pine,light:Rose Pine Dawn
+# theme = dark:Rose Pine,light:Rose Pine Dawn
 
 font-family = JetbrainsMono Nerd Font
-font-size = 15
+font-size = 14
 
-macos-titlebar-style = tabs
-macos-icon = custom
-macos-custom-icon = ~/.config/ghostty/ghostty.app@2x.png
-macos-icon-frame = beige
+# Slightly darker background: https://oklch.com/#0.19,0.0211,279.34,100
+background-blur = 48
+background-opacity = 0.85
 
-background-opacity = 1.0
-background-blur = false
+font-thicken = false
+macos-titlebar-style = transparent
+mouse-hide-while-typing = true
+
+# Fancy cursor warp stuff deluxe
+custom-shader = shaders/cursor_warp.glsl
+
+# For Claude code or whatever LLM wrapper du jour
+keybind = shift+enter=text:\x1b\r
 

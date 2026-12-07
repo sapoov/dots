@@ -47,21 +47,7 @@ ctrl + alt - j : yabai -m window south --stack $(yabai -m query --windows --wind
 ctrl + alt - k : yabai -m window north --stack $(yabai -m query --windows --window | jq -r '.id')
 ctrl + alt - l : yabai -m window east --stack $(yabai -m query --windows --window | jq -r '.id')
 
-alt - a : /Users/sally/.local/scripts/mlaunch
-
 alt - return : open -a Ghostty
-alt - m : open -a Music
-# alt - return : /Applications/Alacritty.app/Contents/MacOS/alacritty &
-# alt - return : open -a Terminal
-# alt - return : osascript -e 'tell app "Terminal" to do script ""'
-# alt - s : open -a Helium
 alt - s : open -a Safari
-# alt - a : open -a Arc
-# alt - s : open -a Dia
+alt - d : open "$HOME"
 
-# alt - t ; timer
-# timer < escape ; default
-# timer < 1 : sketchy_time 60 ; skhd -k 'escape'
-# timer < 2 : sketchy_time 300 ; skhd -k 'escape'
-# timer < 3 : sketchy_time 600 ; skhd -k 'escape'
-# timer < 4 : sketchy_time 1800 ; skhd -k 'escape'
