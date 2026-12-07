@@ -1,0 +1,26 @@
+{
+    "workbench.activityBar.location": "top",
+    "workbench.statusBar.visible": false,
+    "workbench.editor.showTabs": "multiple",
+    "window.commandCenter": false,
+    "workbench.layoutControl.enabled": false,
+    "workbench.editor.editorActionsLocation": "hidden",
+    "workbench.browser.showInTitleBar": false,
+    "workbench.startupEditor": "none",
+    "security.workspace.trust.enabled": false,
+    "workbench.iconTheme": null,
+    "editor.stickyScroll.enabled": false,
+    "editor.minimap.enabled": false,
+    "breadcrumbs.enabled": false,
+    "editor.fontSize": 13,
+    "editor.lineNumbers": "off",
+    "editor.glyphMargin": false,
+    "chat.viewSessions.enabled": false,
+    "chat.contextUsage.enabled": false,
+    "workbench.colorTheme": "GitHub Dark",
+    "chat.tools.terminal.autoApprove": {
+        "./gradlew": true
+    },
+    "makefile.configureOnOpen": true,
+    "C_Cpp.clang_format_fallbackStyle": "LLVM"
+}
